@@ -14,13 +14,11 @@ This project implements a case-sensitive Trie supporting efficient word storage,
 ## Team 2 Task Division
 | Team Member | Assigned Module | Methods Implemented |
 | :--- | :--- | :--- |
-| **Jana Mohamed** *(Team Lead)* | Integration, QA & Task Module | `Task Assignment` + PR Reviews & 13-Test Verification |
+| **Jana Mohamed** *(Team Lead)* | Word Removal, Pruning & QA | `removeHelper()`, `remove()` + PR Reviews & 13-Test Verification |
 | **Member 2** | Memory Management & Setup | `Trie()`, `~Trie()`, `deleteNodes()`, `clear()` |
 | **Member 3** | Core Trie Operations | `insert()`, `search()`, `startsWith()` |
-| **Member 4** | Autocomplete & Enumeration | `findAllWords()`, `autocomplete()`, `getAllWords()` |
+| **Member 4** | Autocomplete & Enumeration | `findAllWords()`, `autocomplete(prefix)`, `autocomplete(prefix, limit)`, `getAllWords()` |
 | **Member 5** | Statistics & Prefix Matching | `countWords()`, `isEmpty()`, `countWordsFromNode()`, `countWordsWithPrefix()`, `longestPrefixOf()` |
-
-*(Note: `removeHelper()` and `remove()` are assigned within the team distribution above.)*
 
 ## How to Compile & Run
 Ensure you have a C++17 compatible compiler (such as `g++`). Run the following command in your terminal:
