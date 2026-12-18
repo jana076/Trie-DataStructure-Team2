@@ -47,7 +47,12 @@ private:
     // Output: none
     // Purpose: Free all dynamically allocated Trie nodes
     void deleteNodes(TrieNode* node) {
-        // TODO: Implement this function
+        if (node == nullptr) return;
+
+        for (int i = 0; i < 26; ++i) {
+            deleteNodes(node->children[i]);
+        }
+        delete node;
     }
     
     // Helper function to count words from a specific node
@@ -84,14 +89,15 @@ public:
     // Input: none
     // Output: none
     // Purpose: Initialize the Trie with a root node
-    Trie() {
-        // TODO: Implement this function
-    }
+    Trie() : root(new TrieNode()), wordCount(0) {}
+
+    Trie(const Trie&) = delete;
+    Trie& operator=(const Trie&) = delete;
     
     // Destructor
     // Purpose: Free all dynamically allocated memory
     ~Trie() {
-        // TODO: Implement this function
+        deleteNodes(root);
     }
     
     // Insert a word into the Trie
@@ -206,7 +212,10 @@ public:
     // Output: none
     // Purpose: Completely clear the Trie
     void clear() {
-        // TODO: Implement this function
+        TrieNode* newRoot = new TrieNode();
+        deleteNodes(root);
+        root = newRoot;
+        wordCount = 0;
     }
     
     // Get autocomplete suggestions with a maximum limit
