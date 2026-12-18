@@ -80,10 +80,49 @@ private:
         string word,
         int index
     ) {
-        // TODO: Implement this function
+        if (node == nullptr) {
+            return false;
+        }
+
+        if (index == word.length()) {
+            if (!node->isEndOfWord) {
+                return false;
+            }
+
+            node->isEndOfWord = false;
+            wordCount--;
+
+            for (int i = 0; i < 26; i++) {
+                if (node->children[i] != nullptr) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        int charIndex = word[index] - 'a';
+        if (charIndex < 0 || charIndex >= 26 || node->children[charIndex] == nullptr) {
+            return false;
+        }
+
+        bool shouldDeleteChild = removeHelper(node->children[charIndex], word, index + 1);
+
+        if (shouldDeleteChild) {
+            delete node->children[charIndex];
+            node->children[charIndex] = nullptr;
+
+            if (!node->isEndOfWord) {
+                for (int i = 0; i < 26; i++) {
+                    if (node->children[i] != nullptr) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+        }
+
         return false;
     }
-
 public:
     // Constructor
     // Input: none
@@ -149,7 +188,10 @@ public:
     // Remove: "apple"
     // "app" should still exist
     void remove(string word) {
-        // TODO: Implement this function
+        if (word.empty()) {
+            return;
+        }
+        removeHelper(root, word, 0);
     }
     
     // Count the total number of words in the Trie
