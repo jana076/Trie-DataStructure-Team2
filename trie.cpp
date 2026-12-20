@@ -39,9 +39,21 @@ private:
         string currentWord,
         vector<string>& results
     ) {
-        // TODO: Implement this function
+        if (node == nullptr) {
+            return;
+        }
+
+        if (node->isEndOfWord) {
+            results.push_back(currentWord);
+        }
+
+        for (int i = 0; i < 26; i++) {
+            if (node->children[i] != nullptr) {
+                char nextChar = 'a' + i;
+                findAllWords(node->children[i], currentWord + nextChar, results);
+            }
+        }
     }
-    
     // Helper function to delete all nodes recursively
     // Input: current node
     // Output: none
@@ -60,8 +72,22 @@ private:
     // Output: number of complete words below this node
     // Purpose: Count all words starting from this node
     int countWordsFromNode(TrieNode* node) {
-        // TODO: Implement this function
-        return 0;
+        if (node == nullptr) {
+            return 0;
+        }
+
+        int count = 0;
+        if (node->isEndOfWord) {
+            count = 1;
+        }
+
+        for (int i = 0; i < 26; i++) {
+            if (node->children[i] != nullptr) {
+                count += countWordsFromNode(node->children[i]);
+            }
+        }
+
+        return count;
     }
     
     // Helper function to remove a word recursively
@@ -172,9 +198,17 @@ public:
     // Purpose: Find all complete words that begin with the given prefix
     vector<string> autocomplete(string prefix) {
         vector<string> suggestions;
-        
-        // TODO: Implement this function
-        
+        TrieNode* current = root;
+
+        for (int i = 0; i < prefix.length(); i++) {
+            int index = prefix[i] - 'a';
+            if (index < 0 || index >= 26 || current->children[index] == nullptr) {
+                return suggestions;
+            }
+            current = current->children[index];
+        }
+
+        findAllWords(current, prefix, suggestions);
         return suggestions;
     }
     
@@ -199,8 +233,7 @@ public:
     // Output: number of words
     // Purpose: Return how many unique complete words exist in the Trie
     int countWords() {
-        // TODO: Implement this function
-        return 0;
+        return wordCount;
     }
     
     // Count how many words start with a given prefix
@@ -208,8 +241,17 @@ public:
     // Output: number of words
     // Purpose: Count all complete words that begin with the prefix
     int countWordsWithPrefix(string prefix) {
-        // TODO: Implement this function
-        return 0;
+        TrieNode* current = root;
+
+        for (int i = 0; i < prefix.length(); i++) {
+            int index = prefix[i] - 'a';
+            if (index < 0 || index >= 26 || current->children[index] == nullptr) {
+                return 0;
+            }
+            current = current->children[index];
+        }
+
+        return countWordsFromNode(current);
     }
     
     // Get all words stored in the Trie
@@ -218,9 +260,7 @@ public:
     // Purpose: Return every complete word stored in the Trie
     vector<string> getAllWords() {
         vector<string> words;
-        
-        // TODO: Implement this function
-        
+        findAllWords(root, "", words);
         return words;
     }
     
@@ -236,8 +276,23 @@ public:
     // Input: "appreciate"
     // Output: "app"
     string longestPrefixOf(string word) {
-        // TODO: Implement this function
-        return "";
+        TrieNode* current = root;
+        string currentPrefix = "";
+        string longest = "";
+
+        for (int i = 0; i < word.length(); i++) {
+            int index = word[i] - 'a';
+            if (index < 0 || index >= 26 || current->children[index] == nullptr) {
+                break;
+            }
+            current = current->children[index];
+            currentPrefix += word[i];
+            if (current->isEndOfWord) {
+                longest = currentPrefix;
+            }
+        }
+
+        return longest;
     }
     
     // Check whether the Trie contains any words
@@ -245,8 +300,7 @@ public:
     // Output: true if empty, false otherwise
     // Purpose: Check if the Trie has no stored words
     bool isEmpty() {
-        // TODO: Implement this function
-        return true; // placeholder
+        return wordCount == 0;
     }
     
     // Remove all words from the Trie
@@ -275,9 +329,15 @@ public:
     // application
     vector<string> autocomplete(string prefix, int limit) {
         vector<string> suggestions;
-        
-        // TODO: Implement this function
-        
+        if (limit <= 0) {
+            return suggestions;
+        }
+
+        vector<string> allMatches = autocomplete(prefix);
+        for (int i = 0; i < allMatches.size() && i < limit; i++) {
+            suggestions.push_back(allMatches[i]);
+        }
+
         return suggestions;
     }
 };
