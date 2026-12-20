@@ -15,10 +15,10 @@ This project implements a case-sensitive Trie supporting efficient word storage,
 | Team Member | Assigned Module | Methods Implemented |
 | :--- | :--- | :--- |
 | **Jana Mohamed** *(Team Lead)* | Word Removal, Pruning & QA | `removeHelper()`, `remove()` + PR Reviews & 13-Test Verification |
-| **Member 2** | Memory Management & Setup | `Trie()`, `~Trie()`, `deleteNodes()`, `clear()` |
-| **Member 3** | Core Trie Operations | `insert()`, `search()`, `startsWith()` |
-| **Member 4** | Autocomplete & Enumeration | `findAllWords()`, `autocomplete(prefix)`, `autocomplete(prefix, limit)`, `getAllWords()` |
-| **Member 5** | Statistics & Prefix Matching | `countWords()`, `isEmpty()`, `countWordsFromNode()`, `countWordsWithPrefix()`, `longestPrefixOf()` |
+| **Mohamed Yasser** | Memory Management & Setup | `Trie()`, `~Trie()`, `deleteNodes()`, `clear()` |
+| **Rawda Ibrahim** | Core Trie Operations | `insert()`, `search()`, `startsWith()` |
+| **Jana Mohamed** | Autocomplete & Enumeration | `findAllWords()`, `autocomplete(prefix)`, `autocomplete(prefix, limit)`, `getAllWords()` |
+| **Jana Mohamed** | Statistics & Prefix Matching | `countWords()`, `isEmpty()`, `countWordsFromNode()`, `countWordsWithPrefix()`, `longestPrefixOf()` |
 
 ## How to Compile & Run
 Ensure you have a C++17 compatible compiler (such as `g++`). Run the following command in your terminal:
